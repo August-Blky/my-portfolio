@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blake Landis Portfolio</title>
+<meta name="description" content="Portfolio of Blake Landis, graphic designer and developer studying at Lead City University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F1EA;
+    --paper-dim:#E9E6DB;
+    --ink:#17181C;
+    --ink-soft:#4B4C52;
+    --blue:#2F49F0;
+    --coral:#FF4D2E;
+    --green:#1E7A54;
+    --line:#C7C3B6;
+    --line-strong:#9C9789;
+    --radius:2px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--blue);color:var(--paper);}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- ruler ---------- */
+  .ruler-top{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:22px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    z-index:200;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .ruler-top .ticks{
+    display:flex;
+    width:100%;
+  }
+  .ruler-top .tick{
+    flex:0 0 60px;
+    height:8px;
+    border-left:1px solid var(--line-strong);
+    position:relative;
+  }
+  .ruler-top .tick span{
+    position:absolute;
+    top:-14px;
+    left:2px;
+    font-family:var(--mono);
+    font-size:9px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:22px;left:0;right:0;
+    z-index:190;
+    background:rgba(243,241,234,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:56px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:-0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{
+    width:8px;height:8px;
+    background:var(--coral);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .navlinks{
+    display:flex;
+    gap:28px;
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .navlinks a{
+    position:relative;
+    color:var(--ink-soft);
+    padding:4px 0;
+    transition:color .15s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink);}
+  .navlinks a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--blue);
+    transition:width .2s ease;
+  }
+  .navlinks a:hover::after, .navlinks a:focus-visible::after{width:100%;}
+
+  @media (max-width:640px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- artboard frame (signature element) ---------- */
+  .artboard{
+    position:relative;
+    border:1px dashed var(--line-strong);
+    margin:0 0 96px;
+    padding:56px;
+  }
+  .artboard::before,
+  .artboard::after,
+  .artboard .corner-bl,
+  .artboard .corner-br{
+    content:'';
+    position:absolute;
+    width:14px;height:14px;
+    pointer-events:none;
+  }
+  .artboard::before{ /* top-left */
+    top:-1px;left:-1px;
+    border-top:2px solid var(--ink);
+    border-left:2px solid var(--ink);
+  }
+  .artboard::after{ /* top-right */
+    top:-1px;right:-1px;
+    border-top:2px solid var(--ink);
+    border-right:2px solid var(--ink);
+  }
+  .artboard .corner-bl{
+    bottom:-1px;left:-1px;
+    border-bottom:2px solid var(--ink);
+    border-left:2px solid var(--ink);
+  }
+  .artboard .corner-br{
+    bottom:-1px;right:-1px;
+    border-bottom:2px solid var(--ink);
+    border-right:2px solid var(--ink);
+  }
+  .artboard-tag{
+    position:absolute;
+    top:-11px;left:24px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:3px 8px;
+  }
+  .artboard-dim{
+    position:absolute;
+    bottom:-11px;right:24px;
+    background:var(--paper);
+    color:var(--ink-soft);
+    font-family:var(--mono);
+    font-size:10px;
+    padding:0 6px;
+  }
+
+  @media (max-width:640px){
+    .artboard{padding:32px 20px;}
+  }
+
+  section{padding-top:120px;margin-top:-64px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:150px;
+    position:relative;
+  }
+  .coord{
+    position:fixed;
+    top:32px;right:32px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    z-index:150;
+    pointer-events:none;
+  }
+  @media (max-width:900px){.coord{display:none;}}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--blue);
+  }
+
+  h1.name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(48px,9vw,108px);
+    line-height:0.92;
+    letter-spacing:-0.03em;
+    text-transform:uppercase;
+  }
+  h1.name span{display:block;}
+  h1.name .accent{color:var(--coral);}
+
+  .role-line{
+    font-family:var(--mono);
+    font-size:clamp(14px,2vw,18px);
+    color:var(--ink-soft);
+    margin-top:28px;
+    max-width:640px;
+  }
+  .role-line .cursor{
+    display:inline-block;
+    width:9px;height:1em;
+    background:var(--ink);
+    vertical-align:text-bottom;
+    margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-meta{
+    margin-top:56px;
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .hero-meta div span{
+    display:block;
+    color:var(--ink);
+    font-size:13px;
+    margin-top:4px;
+  }
+  .hero-meta div{text-transform:uppercase;letter-spacing:.06em;}
+
+  .scroll-hint{
+    position:absolute;
+    bottom:36px;left:32px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .scroll-hint .bar{
+    width:1px;height:28px;
+    background:var(--line-strong);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-hint .bar::after{
+    content:'';
+    position:absolute;
+    top:-28px;left:0;
+    width:100%;height:28px;
+    background:var(--ink);
+    animation:travel 1.8s ease-in-out infinite;
+  }
+  @keyframes travel{
+    0%{top:-28px;}
+    50%{top:28px;}
+    100%{top:-28px;}
+  }
+
+  /* ---------- section heads ---------- */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:44px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--coral);
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px,4vw,40px);
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+  }
+  .section-rule{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+  .about-text p{
+    font-size:17px;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    max-width:52ch;
+  }
+  .about-text strong{color:var(--ink);font-weight:600;}
+
+  .fact-list{
+    font-family:var(--mono);
+    font-size:13px;
+    border-top:1px solid var(--line);
+  }
+  .fact-list div{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .fact-list dt{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .fact-list dd{color:var(--ink);text-align:right;}
+
+  /* ---------- skills (layers panel) ---------- */
+  .layers-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:800px){
+    .layers-wrap{grid-template-columns:1fr;}
+  }
+  .layer-group h3{
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    padding-bottom:10px;
+    border-bottom:1px solid var(--ink);
+    margin-bottom:4px;
+  }
+  .layer-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .layer-row .eye{
+    width:14px;height:14px;
+    flex:none;
+    border:1px solid var(--ink-soft);
+    border-radius:50%;
+    position:relative;
+  }
+  .layer-row .eye::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    background:var(--green);
+    border-radius:50%;
+  }
+  .layer-row .lname{flex:1;}
+  .layer-row .bars{
+    display:flex;
+    gap:2px;
+  }
+  .layer-row .bars i{
+    width:5px;height:12px;
+    background:var(--line);
+    display:block;
+  }
+  .layer-row .bars i.on{background:var(--blue);}
+  .layer-row .pct{
+    width:34px;
+    text-align:right;
+    color:var(--ink-soft);
+    font-size:11px;
+  }
+
+  /* ---------- projects ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  @media (max-width:800px){
+    .proj-grid{grid-template-columns:1fr;}
+  }
+  .proj-card{
+    border:1px solid var(--line);
+    background:var(--paper-dim);
+    transition:border-color .15s ease, transform .15s ease;
+    position:relative;
+  }
+  .proj-card:hover, .proj-card:focus-within{
+    border-color:var(--ink);
+    transform:translateY(-3px);
+  }
+  .proj-thumb{
+    aspect-ratio:16/10;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 11px, var(--line) 11px 12px),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .proj-thumb .handle{
+    position:absolute;
+    width:7px;height:7px;
+    background:var(--paper);
+    border:1px solid var(--ink);
+    opacity:0;
+    transition:opacity .15s ease;
+  }
+  .proj-card:hover .handle, .proj-card:focus-within .handle{opacity:1;}
+  .h-tl{top:-4px;left:-4px;} .h-tr{top:-4px;right:-4px;}
+  .h-bl{bottom:-4px;left:-4px;} .h-br{bottom:-4px;right:-4px;}
+
+  .proj-body{padding:22px 24px 26px;}
+  .proj-body h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    margin-bottom:8px;
+  }
+  .proj-body p{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .tags span{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    border:1px solid var(--line-strong);
+    color:var(--ink-soft);
+    padding:3px 7px;
+  }
+  .proj-link{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--blue);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .proj-link::after{content:'→';transition:transform .15s ease;}
+  .proj-link:hover::after{transform:translateX(3px);}
+
+  /* ---------- contact ---------- */
+  .export-panel{
+    border:1px solid var(--ink);
+    background:var(--paper-dim);
+  }
+  .export-panel .ep-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 22px;
+    border-bottom:1px solid var(--ink);
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+  .export-panel .ep-head .lights{display:flex;gap:6px;}
+  .export-panel .ep-head .lights i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:block;}
+  .ep-body{padding:32px;}
+  .ep-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:14px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .ep-row:last-of-type{border-bottom:none;}
+  .ep-row dt{color:var(--ink-soft);text-transform:uppercase;font-size:11px;letter-spacing:.06em;}
+  .ep-row dd a{color:var(--ink);border-bottom:1px solid var(--line-strong);}
+  .ep-row dd a:hover{color:var(--blue);border-color:var(--blue);}
+
+  .export-cta{
+    margin-top:28px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:14px 24px;
+    transition:background .15s ease;
+  }
+  .export-cta:hover{background:var(--coral);}
+
+  footer{
+    padding:36px 0 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+    gap:10px;
+    border-top:1px solid var(--line);
+    margin-top:20px;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="ruler-top"><div class="ticks" id="ticks"></div></div>
+<div class="coord" id="coord">x:000 y:000</div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>BLAKE LANDIS</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="eyebrow">Portfolio — v1.0</div>
+    <h1 class="name">
+      <span>Blake</span>
+      <span class="accent">Landis</span>
+    </h1>
+    <p class="role-line">Graphic designer &amp; developer building clean visual systems and the HTML5 that ships them<span class="cursor"></span></p>
+
+    <div class="hero-meta">
+      <div>Based in<span>Lagos, Nigeria</span></div>
+      <div>Studying at<span>Lead City University</span></div>
+      <div>Stack<span>HTML5 · CSS · Python</span></div>
+    </div>
+
+    <div class="scroll-hint"><div class="bar"></div>Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="artboard reveal">
+      <span class="artboard-tag">Artboard — About</span>
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>About</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm <strong>Blake Landis</strong>, a graphic designer and programmer currently studying at <strong>Lead City University</strong>. I like working on both ends of a screen — the layout, type, and color decisions that make something look right, and the HTML5, CSS, and Python that make it actually run.</p>
+          <p>Design school taught me to see structure and hierarchy; writing code taught me to build it precisely. I bring both to every project — clean markup with the same care I'd give a layout grid, and design decisions that hold up once they're implemented.</p>
+          <p>Currently looking for design, front-end, or hybrid design/dev opportunities and freelance work.</p>
+        </div>
+
+        <dl class="fact-list">
+          <div><dt>University</dt><dd>Lead City University</dd></div>
+          <div><dt>Focus</dt><dd>Graphic Design + Dev</dd></div>
+          <div><dt>Core skill</dt><dd>HTML / HTML5</dd></div>
+          <div><dt>Also using</dt><dd>Python</dd></div>
+          <div><dt>Status</dt><dd>Open to work</dd></div>
+        </dl>
+      </div>
+      <span class="artboard-dim">100% · locked</span>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="artboard reveal">
+      <span class="artboard-tag">Artboard — Skills</span>
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Skills</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="layers-wrap">
+        <div class="layer-group">
+          <h3>Design layers</h3>
+
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">Photoshop</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </span>
+            <span class="pct">85%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">Illustrator</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </span>
+            <span class="pct">75%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">Figma / UI layout</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </span>
+            <span class="pct">85%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">Typography &amp; branding</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </span>
+            <span class="pct">75%</span>
+          </div>
+        </div>
+
+        <div class="layer-group">
+          <h3>Code layers</h3>
+
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">HTML / HTML5</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </span>
+            <span class="pct">95%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">CSS</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+            </span>
+            <span class="pct">85%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">Python</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            </span>
+            <span class="pct">70%</span>
+          </div>
+          <div class="layer-row">
+            <span class="eye"></span><span class="lname">JavaScript basics</span>
+            <span class="bars">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+            </span>
+            <span class="pct">55%</span>
+          </div>
+        </div>
+      </div>
+      <span class="artboard-dim">2 groups · 8 layers</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work">
+    <div class="artboard reveal">
+      <span class="artboard-tag">Artboard — Work</span>
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Selected Work</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-thumb">
+            <span class="handle h-tl"></span><span class="handle h-tr"></span>
+            <span class="handle h-bl"></span><span class="handle h-br"></span>
+          </div>
+          <div class="proj-body">
+            <h3>Brand identity — Project 01</h3>
+            <p>Logo system, color palette, and style guide designed for a fictional or client brand. Replace with your real case study.</p>
+            <div class="tags"><span>Illustrator</span><span>Branding</span></div>
+            <a class="proj-link" href="#">View project</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-thumb">
+            <span class="handle h-tl"></span><span class="handle h-tr"></span>
+            <span class="handle h-bl"></span><span class="handle h-br"></span>
+          </div>
+          <div class="proj-body">
+            <h3>Landing page build</h3>
+            <p>Hand-coded HTML5 &amp; CSS landing page from an original design comp, built mobile-first.</p>
+            <div class="tags"><span>HTML5</span><span>CSS</span></div>
+            <a class="proj-link" href="#">View project</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-thumb">
+            <span class="handle h-tl"></span><span class="handle h-tr"></span>
+            <span class="handle h-bl"></span><span class="handle h-br"></span>
+          </div>
+          <div class="proj-body">
+            <h3>Python data script</h3>
+            <p>Small Python tool or automation script — replace with something from your coursework or a personal project.</p>
+            <div class="tags"><span>Python</span></div>
+            <a class="proj-link" href="#">View project</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-thumb">
+            <span class="handle h-tl"></span><span class="handle h-tr"></span>
+            <span class="handle h-bl"></span><span class="handle h-br"></span>
+          </div>
+          <div class="proj-body">
+            <h3>Poster / print series</h3>
+            <p>Editorial or event poster series exploring type and grid. Swap in real thumbnails when ready.</p>
+            <div class="tags"><span>Print</span><span>Layout</span></div>
+            <a class="proj-link" href="#">View project</a>
+          </div>
+        </div>
+      </div>
+      <span class="artboard-dim">4 of 4 shown</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="artboard reveal">
+      <span class="artboard-tag">Artboard — Contact</span>
+      <span class="corner-bl"></span><span class="corner-br"></span>
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Contact</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="export-panel">
+        <div class="ep-head">
+          <span>export_contact.json</span>
+          <span class="lights"><i></i><i></i><i></i></span>
+        </div>
+        <div class="ep-body">
+          <dl>
+            <div class="ep-row"><dt>Email</dt><dd><a href="mailto:blklandis@gmail.com">blklandis@gmail.com</a></dd></div>
+            <div class="ep-row"><dt>Location</dt><dd>Lagos, Nigeria</dd></div>
+            <div class="ep-row"><dt>GitHub</dt><dd><a href="https://github.com/August-Blky" target="_blank" rel="noopener">github.com/August-Blky</a></dd></div>
+            <div class="ep-row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/blake-landis-08aba8428" target="_blank" rel="noopener">linkedin.com/in/blake-landis</a></dd></div>
+          </dl>
+          <a class="export-cta" href="mailto:blklandis@gmail.com">Get in touch →</a>
+        </div>
+      </div>
+      <span class="artboard-dim">ready to send</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Blake Landis</span>
+    <span>Built with HTML5 &amp; CSS — Lead City University</span>
+  </footer>
+
+</main>
+
+<script>
+  // ruler ticks
+  const ticks = document.getElementById('ticks');
+  const count = Math.ceil(window.innerWidth / 60) + 2;
+  for(let i=0;i<count;i++){
+    const t = document.createElement('div');
+    t.className='tick';
+    t.innerHTML = '<span>'+ (i*60) +'</span>';
+    ticks.appendChild(t);
+  }
+
+  // coordinate readout
+  const coord = document.getElementById('coord');
+  window.addEventListener('mousemove', (e)=>{
+    coord.textContent = 'x:' + String(e.clientX).padStart(3,'0') + ' y:' + String(e.clientY).padStart(3,'0');
+  });
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
